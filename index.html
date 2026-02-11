@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WE ARE SPIDER</title>
+    <meta name="description" content="Experience the power of Venom - A dark, aggressive, animated website with living UI">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --venom-black: #000000;
+            --charcoal: #0a0a0a;
+            --blood-red: #ff0000;
+            --dark-red: #8b0000;
+            --glow-red: #ff3333;
+            --symbiote-blue: #003366;
+            --text-white: #ffffff;
+            --text-gray: #cccccc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--venom-black);
+            color: var(--text-white);
+            overflow-x: hidden;
+            cursor: none;
+        }
+        
+        .venom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--blood-red);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s;
+        }
+        
+        .cursor-trail {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background-color: var(--blood-red);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.7;
+        }
+        
+        /* Rain and Effects */
+        .rain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .rain-drop {
+            position: absolute;
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.8));
+            animation: rain-fall 1s linear infinite;
+        }
+        
+        .blood-drop {
+            position: absolute;
+            width: 3px;
+            height: 40px;
+            background: linear-gradient(to bottom, transparent, var(--blood-red));
+            border-radius: 0 0 50% 50%;
+            animation: blood-drip 3s ease-in infinite;
+        }
+        
+        .smoke-effect {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 30%, rgba(0, 0, 0, 0.9) 70%);
+            animation: smoke-swirl 20s linear infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        .lightning-flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 3;
+            animation: lightning 15s infinite;
+        }
+        
+        /* Blood Dripping */
+        .blood-drip {
+            position: fixed;
+            top: 0;
+            width: 100px;
+            height: 300px;
+            background: linear-gradient(to bottom, 
+                rgba(139, 0, 0, 0.8) 0%, 
+                rgba(255, 0, 0, 0.6) 50%, 
+                transparent 100%);
+            clip-path: polygon(50% 0%, 60% 10%, 40% 10%, 50% 0%, 45% 20%, 55% 20%, 50% 0%);
+            animation: drip-animation 8s ease-in-out infinite;
+            z-index: 4;
+            pointer-events: none;
+        }
+        
+        /* Animations */
+        @keyframes rain-fall {
+            0% {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes blood-drip {
+            0% {
+                transform: translateY(-100px) scaleY(0.5);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) scaleY(1.2);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes smoke-swirl {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+            }
+            50% {
+                transform: scale(1.2) rotate(180deg);
+            }
+        }
+        
+        @keyframes lightning {
+            0%, 95% {
+                opacity: 0;
+            }
+            96%, 97% {
+                opacity: 0.3;
+            }
+            98% {
+                opacity: 0.6;
+            }
+            99% {
+                opacity: 0.3;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+        
+        @keyframes drip-animation {
+            0%, 100% {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 0.6;
+                transform: translateY(50vh);
+            }
+            80% {
+                opacity: 0.3;
+                transform: translateY(80vh);
+            }
+            90% {
+                opacity: 0;
+                transform: translateY(100vh);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes glitch {
+            0% {
+                transform: translate(0);
+            }
+            20% {
+                transform: translate(-2px, 2px);
+            }
+            40% {
+                transform: translate(-2px, -2px);
+            }
+            60% {
+                transform: translate(2px, 2px);
+            }
+            80% {
+                transform: translate(2px, -2px);
+            }
+            100% {
+                transform: translate(0);
+            }
+        }
+        
+        @keyframes liquid-morph {
+            0%, 100% {
+                border-radius: 50% 30% 70% 40%;
+                transform: scale(1);
+            }
+            25% {
+                border-radius: 60% 40% 40% 70%;
+            }
+            50% {
+                border-radius: 30% 60% 70% 40%;
+                transform: scale(1.05);
+            }
+            75% {
+                border-radius: 40% 60% 40% 80%;
+            }
+        }
+        
+        @keyframes section-glitch {
+            0% {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+            2% {
+                clip-path: polygon(0 10%, 100% 0, 95% 100%, 0 90%);
+            }
+            4% {
+                clip-path: polygon(5% 0, 90% 5%, 100% 95%, 0 100%);
+            }
+            6% {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+        }
+        
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            text-shadow: 
+                0 0 10px var(--blood-red),
+                0 0 20px var(--blood-red),
+                0 0 40px var(--dark-red);
+            animation: pulse 2s infinite;
+        }
+        
+        .liquid-button {
+            background: linear-gradient(45deg, var(--charcoal), var(--venom-black));
+            border: 2px solid var(--blood-red);
+            position: relative;
+            overflow: hidden;
+            animation: liquid-morph 4s infinite;
+            transition: all 0.3s ease;
+        }
+        
+        .liquid-button:hover {
+            animation: liquid-morph 1s infinite;
+            transform: scale(1.1);
+            box-shadow: 
+                0 0 20px var(--blood-red),
+                0 0 40px rgba(255, 0, 0, 0.3);
+        }
+        
+        .liquid-button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(255, 0, 0, 0.1),
+                transparent
+            );
+            animation: button-shimmer 3s infinite;
+        }
+        
+        @keyframes button-shimmer {
+            0% {
+                transform: rotate(0deg) translate(-50%, -50%);
+            }
+            100% {
+                transform: rotate(360deg) translate(-50%, -50%);
+            }
+        }
+        
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch-text::before {
+            color: var(--symbiote-blue);
+            animation: glitch 0.5s infinite;
+            clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+        }
+        
+        .glitch-text::after {
+            color: var(--blood-red);
+            animation: glitch 0.5s infinite reverse;
+            clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+        }
+        
+        .hover-card {
+            background: linear-gradient(145deg, #0a0a0a, #000000);
+            border: 1px solid rgba(255, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .hover-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            border-color: var(--blood-red);
+            box-shadow: 
+                0 10px 30px rgba(255, 0, 0, 0.3),
+                0 0 50px rgba(255, 0, 0, 0.1);
+        }
+        
+        .gallery-item {
+            background: var(--charcoal);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s ease;
+            overflow: hidden;
+        }
+        
+        .gallery-item:hover {
+            border-color: var(--blood-red);
+            box-shadow: 
+                0 0 30px rgba(255, 0, 0, 0.5),
+                inset 0 0 30px rgba(255, 0, 0, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .gallery-item img {
+            transition: transform 0.8s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .aggressive-input {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .aggressive-input:focus {
+            border-color: var(--blood-red);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.7);
+        }
+        
+        .section-glitch {
+            animation: section-glitch 0.3s ease-out;
+        }
+        
+        .parallax-section {
+            transform: translateZ(0);
+            will-change: transform;
+        }
+        
+        .symbiote-texture {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255, 0, 0, 0.1) 2px, transparent 2px),
+                radial-gradient(circle at 75% 75%, rgba(0, 51, 102, 0.1) 2px, transparent 2px);
+            background-size: 50px 50px;
+            animation: texture-move 20s infinite linear;
+        }
+        
+        @keyframes texture-move {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 50px 50px;
+            }
+        }
+        
+        .responsive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+                letter-spacing: 0.1em;
+            }
+            
+            .responsive-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hide-on-mobile {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .cursor-trail {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-black">
+    <!-- Custom Cursor -->
+    <div class="venom-cursor"></div>
+    
+    <!-- Background Effects -->
+    <div class="rain-container" id="rainContainer"></div>
+    <div class="smoke-effect"></div>
+    <div class="lightning-flash"></div>
+    <div class="blood-drip" style="left: 20%"></div>
+    <div class="blood-drip" style="left: 50%"></div>
+    <div class="blood-drip" style="left: 80%"></div>
+    
+    <!-- Header/Navigation -->
+    <header class="fixed top-0 w-full z-50 bg-black/90 backdrop-blur-sm border-b border-red-900/30">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-red-900 to-black rounded-full animate-pulse"></div>
+                    <span class="text-2xl font-bold font-['Orbitron'] text-red-600 tracking-wider">VENOM</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <button class="text-gray-300 hover:text-red-500 transition-colors duration-300 font-semibold tracking-wide nav-link" data-target="hero">HOME</button>
+                    <button class="text-gray-300 hover:text-red-500 transition-colors duration-300 font-semibold tracking-wide nav-link" data-target="about">ABOUT</button>
+                    <button class="text-gray-300 hover:text-red-500 transition-colors duration-300 font-semibold tracking-wide nav-link" data-target="powers">POWERS</button>
+                    <button class="text-gray-300 hover:text-red-500 transition-colors duration-300 font-semibold tracking-wide nav-link" data-target="gallery">GALLERY</button>
+                    <button class="text-gray-300 hover:text-red-500 transition-colors duration-300 font-semibold tracking-wide nav-link" data-target="contact">CONTACT</button>
+                </div>
+                
+                <button class="md:hidden text-red-600 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center relative parallax-section symbiote-texture">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="hero-title text-6xl md:text-8xl lg:text-9xl mb-8">
+                S P I D E R  M A N
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto">
+                The lethal protector. A living symbiote bonded to conquer. We are darkness. We are power. We are chaos.
+            </p>
+            <button class="liquid-button px-12 py-4 text-2xl font-bold font-['Orbitron'] text-white">
+                JOIN THE HOST
+            </button>
+        </div>
+        
+        <!-- Animated Symbiote Elements -->
+        <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-black to-transparent"></div>
+        <div class="absolute top-1/4 left-10 w-32 h-32 rounded-full bg-gradient-to-br from-red-900/30 to-transparent animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-10 w-48 h-48 rounded-full bg-gradient-to-tl from-blue-900/20 to-transparent animate-pulse" style="animation-delay: 1s"></div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="min-h-screen py-20 relative bg-gradient-to-b from-black to-charcoal parallax-section">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-6xl font-bold mb-6">
+                    <span class="glitch-text" data-text="ABOUT THE SYMBIOTE">ABOUT THE SYMBIOTE</span>
+                </h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+                        Venom is a sentient alien symbiote with an amorphous, liquid-like form. It requires a host, usually human, to bond with for its survival. In return, the symbiote grants its host enhanced powers and abilities.
+                    </p>
+                    <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+                        When bonded, the symbiote manifests a monstrous, powerful form that strikes fear into the hearts of its enemies. It has its own personality—aggressive, chaotic, and possessive—but also a twisted sense of justice.
+                    </p>
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        "We are Venom. We have existed for centuries, moving from host to host. We are not a monster—we are the monster that monsters fear."
+                    </p>
+                </div>
+                <div class="relative">
+                    <img 
+                        src="https://i.pinimg.com/1200x/a6/ef/25/a6ef25a4bd9f4594e899f2b6a449745a.jpg" 
+                        alt="Symbiote bonding process" 
+                        class="w-full rounded-lg shadow-2xl transform hover:scale-105 transition-transform duration-500"
+                        loading="lazy"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-red-900/20 to-transparent rounded-lg"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Powers Section -->
+    <section id="powers" class="min-h-screen py-20 relative bg-black parallax-section">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-6xl font-bold mb-6 text-red-600">
+                    SYMBIOTE POWERS
+                </h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent mx-auto"></div>
+            </div>
+            
+            <div class="responsive-grid gap-8">
+                <!-- Power Card 1 -->
+                <div class="hover-card p-8 rounded-xl">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-red-900 to-black rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-fist-raised text-3xl text-red-500"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-white">SUPERHUMAN STRENGTH</h3>
+                    </div>
+                    <p class="text-gray-300 text-center">
+                        The symbiote enhances the host's physical strength to superhuman levels, allowing them to lift incredible weights and deliver devastating blows.
+                    </p>
+                </div>
+                
+                <!-- Power Card 2 -->
+                <div class="hover-card p-8 rounded-xl">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-red-900 to-black rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-3xl text-red-500"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-white">ADAPTIVE ARMOR</h3>
+                    </div>
+                    <p class="text-gray-300 text-center">
+                        The symbiote forms a protective layer around the host that can withstand bullets, explosions, and extreme temperatures.
+                    </p>
+                </div>
+                
+                <!-- Power Card 3 -->
+                <div class="hover-card p-8 rounded-xl">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-red-900 to-black rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-expand text-3xl text-red-500"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-white">SHAPE-SHIFTING</h3>
+                    </div>
+                    <p class="text-gray-300 text-center">
+                        Venom can alter its form to create weapons, tendrils, and camouflage, adapting to any situation or opponent.
+                    </p>
+                </div>
+                
+                <!-- Power Card 4 -->
+                <div class="hover-card p-8 rounded-xl">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-red-900 to-black rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-regeneration text-3xl text-red-500"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-white">RAPID HEALING</h3>
+                    </div>
+                    <p class="text-gray-300 text-center">
+                        The symbiote can heal both itself and its host from severe injuries at an accelerated rate.
+                    </p>
+                </div>
+                
+                <!-- Power Card 5 -->
+                <div class="hover-card p-8 rounded-xl">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-red-900 to-black rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-spider text-3xl text-red-500"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-white">WALL-CRAWLING</h3>
+                    </div>
+                    <p class="text-gray-300 text-center">
+                        Venom can adhere to any surface, allowing movement across walls and ceilings with ease.
+                    </p>
+                </div>
+                
+                <!-- Power Card 6 -->
+                <div class="hover-card p-8 rounded-xl">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 bg-gradient-to-br from-red-900 to-black rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <i class="fas fa-eye text-3xl text-red-500"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-white">ENHANCED SENSES</h3>
+                    </div>
+                    <p class="text-gray-300 text-center">
+                        The symbiote grants heightened senses, including night vision, extended hearing range, and threat detection.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="min-h-screen py-20 relative bg-gradient-to-b from-charcoal to-black parallax-section">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-6xl font-bold mb-6 text-white">
+                    THE VENOM GALLERY
+                </h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent mx-auto"></div>
+                <p class="text-gray-400 text-xl mt-6 max-w-2xl mx-auto">
+                    Witness the evolution and terror of the symbiote through its various hosts and manifestations.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-item rounded-lg overflow-hidden">
+                    <img 
+                        src="https://i.pinimg.com/736x/e7/75/04/e77504440b64d43888535ee0e1f6000e.jpg" 
+                        alt="Venom transformation" 
+                        class="w-full h-64 object-cover"
+                        loading="lazy"
+                    />
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2 text-red-500">THE BONDING</h4>
+                        <p class="text-gray-300">Initial symbiote attachment and fusion process.</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 2 -->
+                <div class="gallery-item rounded-lg overflow-hidden">
+                    <img 
+                        src="https://i.pinimg.com/736x/3b/66/b8/3b66b810dcb1ab7bf0d906ccff42fc00.jpg" 
+                        alt="Venom in action" 
+                        class="w-full h-64 object-cover"
+                        loading="lazy"
+                    />
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2 text-red-500">LETHAL PROTECTOR</h4>
+                        <p class="text-gray-300">Venom defending its territory with brutal force.</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 3 -->
+                <div class="gallery-item rounded-lg overflow-hidden">
+                    <img 
+                        src="https://i.pinimg.com/736x/98/52/ff/9852ffd2f6ca4a3578079309101b9c03.jpg" 
+                        alt="Symbiote tendrils" 
+                        class="w-full h-64 object-cover"
+                        loading="lazy"
+                    />
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2 text-red-500">ORGANIC WEAPONS</h4>
+                        <p class="text-gray-300">Shape-shifting capabilities in combat scenarios.</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 4 -->
+                <div class="gallery-item rounded-lg overflow-hidden">
+                    <img 
+                        src="https://i.pinimg.com/736x/61/ef/29/61ef296c3c8bcab3ef9bc026bc4de537.jpg" 
+                        alt="Night hunt" 
+                        class="w-full h-64 object-cover"
+                        loading="lazy"
+                    />
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2 text-red-500">NIGHT HUNTER</h4>
+                        <p class="text-gray-300">Venom stalking prey under cover of darkness.</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 5 -->
+                <div class="gallery-item rounded-lg overflow-hidden">
+                    <img 
+                        src="https://i.pinimg.com/736x/22/ad/7e/22ad7ed508baa1aadf664013a87ac5ab.jpg" 
+                        alt="Symbiote rage" 
+                        class="w-full h-64 object-cover"
+                        loading="lazy"
+                    />
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2 text-red-500">UNLEASHED RAGE</h4>
+                        <p class="text-gray-300">The symbiote's uncontrollable destructive power.</p>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 6 -->
+                <div class="gallery-item rounded-lg overflow-hidden">
+                    <img 
+                        src="https://i.pinimg.com/1200x/3a/9a/e7/3a9ae7cc9ea7c2d4be8b691822164a9f.jpg" 
+                        alt="Venom emblem" 
+                        class="w-full h-64 object-cover"
+                        loading="lazy"
+                    />
+                    <div class="p-6">
+                        <h4 class="text-xl font-bold mb-2 text-red-500">THE SYMBOL</h4>
+                        <p class="text-gray-300">Iconic spider emblem representing the symbiote's legacy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="min-h-screen py-20 relative bg-black parallax-section">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-6xl font-bold mb-6 text-red-600">
+                    BECOME THE HOST
+                </h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent mx-auto"></div>
+                <p class="text-gray-400 text-xl mt-6 max-w-2xl mx-auto">
+                    The symbiote seeks worthy hosts. If you possess the strength and will, submit your information for potential bonding.
+                </p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto">
+                <form class="space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-red-500 font-semibold mb-2">FULL NAME</label>
+                            <input type="text" class="aggressive-input w-full px-6 py-4 rounded-lg text-white" placeholder="Enter your name">
+                        </div>
+                        <div>
+                            <label class="block text-red-500 font-semibold mb-2">EMAIL ADDRESS</label>
+                            <input type="email" class="aggressive-input w-full px-6 py-4 rounded-lg text-white" placeholder="host@example.com">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-red-500 font-semibold mb-2">MESSAGE TO THE SYMBIOTE</label>
+                        <textarea class="aggressive-input w-full px-6 py-4 rounded-lg text-white h-48" placeholder="Why should the symbiote choose you? Describe your strength, willpower, and purpose..."></textarea>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-red-500 font-semibold mb-2">PHYSICAL STRENGTH LEVEL</label>
+                            <input type="range" min="1" max="10" value="5" class="w-full h-3 bg-gray-800 rounded-lg appearance-none cursor-pointer">
+                            <div class="flex justify-between text-gray-400 text-sm mt-2">
+                                <span>Weak</span>
+                                <span>Average</span>
+                                <span>Superhuman</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-red-500 font-semibold mb-2">WILLPOWER RATING</label>
+                            <div class="flex space-x-2">
+                                <button type="button" class="px-4 py-2 bg-gray-800 text-gray-300 rounded-lg hover:bg-red-900 transition-colors">Low</button>
+                                <button type="button" class="px-4 py-2 bg-gray-800 text-gray-300 rounded-lg hover:bg-red-900 transition-colors">Medium</button>
+                                <button type="button" class="px-4 py-2 bg-gray-800 text-gray-300 rounded-lg hover:bg-red-900 transition-colors">High</button>
+                                <button type="button" class="px-4 py-2 bg-gray-800 text-gray-300 rounded-lg hover:bg-red-900 transition-colors">Extreme</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="liquid-button px-12 py-4 text-xl font-bold font-['Orbitron'] text-white w-full md:w-auto">
+                            SUBMIT FOR BONDING ASSESSMENT
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-red-900/30 py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-10 h-10 bg-gradient-to-br from-red-900 to-black rounded-full"></div>
+                        <span class="text-2xl font-bold font-['Orbitron'] text-red-600">SPIDER MAN</span>
+                    </div>
+                    
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-red-500 transition-colors text-2xl">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://www.instagram.com/clay_aep/" class="text-gray-400 hover:text-red-500 transition-colors text-2xl">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-red-500 transition-colors text-2xl">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-red-500 transition-colors text-2xl">
+                        <i class="fab fa-discord"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+                <p>© 2024 SPIDER MAN SYMBIOTE. All rights reserved. The symbiote does not discriminate in host selection.</p>
+                <p class="mt-2 text-sm">Warning: Bonding with the symbiote may result in personality alteration, increased aggression, and insatiable hunger.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Define data at the beginning
+        const sections = [
+            { "id": "hero", "name": "Home" },
+            { "id": "about", "name": "About" },
+            { "id": "powers", "name": "Powers" },
+            { "id": "gallery", "name": "Gallery" },
+            { "id": "contact", "name": "Contact" }
+        ];
+        
+        const powers = [
+            { "id": 1, "name": "Superhuman Strength", "description": "Enhanced physical power", "icon": "fa-fist-raised" },
+            { "id": 2, "name": "Adaptive Armor", "description": "Protective symbiote layer", "icon": "fa-shield-alt" },
+            { "id": 3, "name": "Shape-Shifting", "description": "Form alteration capabilities", "icon": "fa-expand" },
+            { "id": 4, "name": "Rapid Healing", "description": "Accelerated injury recovery", "icon": "fa-regeneration" },
+            { "id": 5, "name": "Wall-Crawling", "description": "Surface adhesion ability", "icon": "fa-spider" },
+            { "id": 6, "name": "Enhanced Senses", "description": "Heightened perception", "icon": "fa-eye" }
+        ];
+        
+        // Custom Cursor and Trail
+        const cursor = document.querySelector('.venom-cursor');
+        const trails = [];
+        
+        document.addEventListener('mousemove', (e) => {
+            // Update main cursor
+            cursor.style.left = `${e.clientX}px`;
+            cursor.style.top = `${e.clientY}px`;
+            
+            // Create trail effect
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            trail.style.left = `${e.clientX}px`;
+            trail.style.top = `${e.clientY}px`;
+            document.body.appendChild(trail);
+            trails.push(trail);
+            
+            // Remove trails after delay
+            setTimeout(() => {
+                if (trails.length > 0) {
+                    const oldTrail = trails.shift();
+                    if (oldTrail && oldTrail.parentNode) {
+                        oldTrail.parentNode.removeChild(oldTrail);
+                    }
+                }
+            }, 1000);
+        });
+        
+        // Create Rain and Blood Drops
+        function createRain() {
+            const rainContainer = document.getElementById('rainContainer');
+            
+            // Create regular rain
+            for (let i = 0; i < 100; i++) {
+                const rain = document.createElement('div');
+                rain.className = 'rain-drop';
+                rain.style.left = `${Math.random() * 100}vw`;
+                rain.style.animationDelay = `${Math.random() * 2}s`;
+                rain.style.opacity = `${Math.random() * 0.5 + 0.3}`;
+                rainContainer.appendChild(rain);
+            }
+            
+            // Create blood drops
+            for (let i = 0; i < 30; i++) {
+                const blood = document.createElement('div');
+                blood.className = 'blood-drop';
+                blood.style.left = `${Math.random() * 100}vw`;
+                blood.style.animationDelay = `${Math.random() * 3}s`;
+                blood.style.opacity = `${Math.random() * 0.7 + 0.3}`;
+                rainContainer.appendChild(blood);
+            }
+        }
+        
+        // Smooth Scrolling and Parallax
+        function initSmoothScroll() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('data-target');
+                    const targetSection = document.getElementById(targetId);
+                    
+                    if (targetSection) {
+                        // Add glitch effect to current section
+                        const currentSection = document.querySelector('.section-glitch');
+                        if (currentSection) {
+                            currentSection.classList.remove('section-glitch');
+                        }
+                        
+                        // Scroll to section
+                        targetSection.scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        
+                        // Add glitch animation
+                        setTimeout(() => {
+                            targetSection.classList.add('section-glitch');
+                            setTimeout(() => {
+                                targetSection.classList.remove('section-glitch');
+                            }, 300);
+                        }, 500);
+                    }
+                });
+            });
+            
+            // Parallax effect on scroll
+            let lastScrollY = window.scrollY;
+            const parallaxSections = document.querySelectorAll('.parallax-section');
+            
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                const delta = scrollY - lastScrollY;
+                
+                parallaxSections.forEach(section => {
+                    const speed = section.getAttribute('data-speed') || 0.5;
+                    const yPos = -(scrollY * speed);
+                    section.style.transform = `translateY(${yPos}px)`;
+                });
+                
+                lastScrollY = scrollY;
+            });
+        }
+        
+        // Animate UI elements on hover
+        function initUIAnimations() {
+            // Button morph effect
+            const buttons = document.querySelectorAll('.liquid-button');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', () => {
+                    button.style.animationDuration = '1s';
+                });
+                
+                button.addEventListener('mouseleave', () => {
+                    button.style.animationDuration = '4s';
+                });
+            });
+            
+            // Card animations
+            const cards = document.querySelectorAll('.hover-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    const icon = card.querySelector('i');
+                    if (icon) {
+                        icon.style.transform = 'scale(1.2)';
+                        icon.style.color = '#ff0000';
+                    }
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    const icon = card.querySelector('i');
+                    if (icon) {
+                        icon.style.transform = 'scale(1)';
+                        icon.style.color = '#ff3333';
+                    }
+                });
+            });
+            
+            // Input focus effects
+            const inputs = document.querySelectorAll('.aggressive-input');
+            inputs.forEach(input => {
+                input.addEventListener('focus', () => {
+                    input.parentElement.style.transform = 'translateY(-5px)';
+                });
+                
+                input.addEventListener('blur', () => {
+                    input.parentElement.style.transform = 'translateY(0)';
+                });
+            });
+        }
+        
+        // Form submission
+        function initForm() {
+            const form = document.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    // Create dramatic submission effect
+                    document.body.style.animation = 'lightning 0.5s';
+                    setTimeout(() => {
+                        document.body.style.animation = '';
+                        
+                        // Show submission message
+                        const button = form.querySelector('button[type="submit"]');
+                        const originalText = button.textContent;
+                        button.textContent = 'BONDING ASSESSMENT IN PROGRESS...';
+                        button.disabled = true;
+                        
+                        setTimeout(() => {
+                            button.textContent = 'ASSESSMENT COMPLETE - HOST EVALUATED';
+                            button.classList.add('bg-green-900');
+                            
+                            setTimeout(() => {
+                                button.textContent = originalText;
+                                button.disabled = false;
+                                button.classList.remove('bg-green-900');
+                            }, 3000);
+                        }, 2000);
+                    }, 500);
+                });
+            }
+        }
+        
+        // Random lightning flashes
+        function randomLightning() {
+            setInterval(() => {
+                const flash = document.querySelector('.lightning-flash');
+                const randomDelay = Math.random() * 15000 + 10000; // 10-25 seconds
+                
+                setTimeout(() => {
+                    flash.style.animation = 'lightning 0.5s';
+                    setTimeout(() => {
+                        flash.style.animation = '';
+                    }, 500);
+                }, randomDelay);
+            }, 1000);
+        }
+        
+        // Mobile menu toggle
+        function initMobileMenu() {
+            const menuToggle = document.querySelector('button.md\\:hidden');
+            const navMenu = document.querySelector('.hidden.md\\:flex');
+            
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('hidden');
+                    navMenu.classList.toggle('flex');
+                    navMenu.classList.toggle('absolute');
+                    navMenu.classList.toggle('top-full');
+                    navMenu.classList.toggle('left-0');
+                    navMenu.classList.toggle('w-full');
+                    navMenu.classList.toggle('bg-black');
+                    navMenu.classList.toggle('p-4');
+                    navMenu.classList.toggle('flex-col');
+                    navMenu.classList.toggle('space-y-4');
+                });
+            }
+        }
+        
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            createRain();
+            initSmoothScroll();
+            initUIAnimations();
+            initForm();
+            randomLightning();
+            initMobileMenu();
+            
+            // Set parallax speeds
+            document.querySelectorAll('.parallax-section').forEach((section, index) => {
+                section.setAttribute('data-speed', (index * 0.1 + 0.3).toString());
+            });
+        });
+        
+        // Performance optimization: Reduce animations when tab is not visible
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                document.body.style.animationPlayState = 'paused';
+            } else {
+                document.body.style.animationPlayState = 'running';
+            }
+        });
+    </script>
+</body>
+</html>
